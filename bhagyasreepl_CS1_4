@@ -1,0 +1,51 @@
+import turtle
+
+# Setup the screen
+screen = turtle.Screen()
+screen.bgcolor("skyblue")
+t = turtle.Turtle()
+t.speed(0)
+
+# Function to draw a triangle (tree layers)
+def draw_triangle(color, width, y_pos):
+    t.penup()
+    t.fillcolor(color)
+    t.goto(-width/2, y_pos)
+    t.pendown()
+    t.begin_fill()
+    for _ in range(3):
+        t.forward(width)
+        t.left(120)
+    t.end_fill()
+
+# Draw 3 layers of the tree
+draw_triangle("green", 200, -50)
+draw_triangle("forest green", 160, 20)
+draw_triangle("dark green", 120, 80)
+
+# Draw the trunk
+t.penup()
+t.goto(-20, -100)
+t.fillcolor("brown")
+t.pendown()
+t.begin_fill()
+for _ in range(2):
+    t.forward(40)
+    t.left(90)
+    t.forward(50)
+    t.left(90)
+t.end_fill()
+
+# Add a star on top
+t.penup()
+t.goto(-15, 180)
+t.fillcolor("yellow")
+t.pendown()
+t.begin_fill()
+for _ in range(5):
+    t.forward(30)
+    t.right(144)
+t.end_fill()
+
+t.hideturtle()
+turtle.done()
